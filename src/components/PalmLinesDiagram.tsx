@@ -52,12 +52,13 @@ interface PalmLinesDiagramProps {
  * - Đường Trí đạo (Trí tuệ)
  * - Đường Tâm đạo (Tình duyên)
  * - Đường Định mệnh (Sự nghiệp)
- * Base geometry is drawn for Left Hand (thumb on right side when palm faces viewer)
- * and horizontally mirrored when viewing Right Hand (thumb on left side).
+ * Base geometry is drawn for the Right Hand as it appears in a photo
+ * (thumb on the right side of the image) and mirrored for the Left Hand
+ * (thumb on the left side of the image).
  */
 export function PalmLinesDiagram({ hand, compact = false }: PalmLinesDiagramProps) {
   const [selectedLine, setSelectedLine] = useState<PalmLineKey | null>(null);
-  const isRightHand = hand === 'Tay Phải';
+  const shouldMirror = hand === 'Tay Trái';
   const activeMeta = PALM_FOUR_LINES.find((l) => l.key === selectedLine) || null;
 
   const strokeOpacity = (key: PalmLineKey) =>
@@ -82,8 +83,8 @@ export function PalmLinesDiagram({ hand, compact = false }: PalmLinesDiagramProp
             role="img"
             aria-label={`Sơ đồ 4 đường chỉ tay cơ bản cho ${hand}`}
           >
-            <g transform={isRightHand ? 'translate(260, 0) scale(-1, 1)' : undefined}>
-              {/* Stylized Open Palm Outline (Left hand palm facing viewer: pinky on left, thumb on right) */}
+            <g transform={shouldMirror ? 'translate(260, 0) scale(-1, 1)' : undefined}>
+              {/* Stylized open palm as photographed: right hand, pinky on left, thumb on right */}
               <path
                 d="M 88 282
                    L 84 236
@@ -171,7 +172,7 @@ export function PalmLinesDiagram({ hand, compact = false }: PalmLinesDiagramProp
 
             {/* Un-mirrored clean Vietnamese callout labels */}
             <text
-              x={isRightHand ? 196 : 64}
+              x={shouldMirror ? 196 : 64}
               y="156"
               textAnchor="middle"
               fontSize="9.5"
@@ -182,7 +183,7 @@ export function PalmLinesDiagram({ hand, compact = false }: PalmLinesDiagramProp
               Tâm đạo
             </text>
             <text
-              x={isRightHand ? 188 : 72}
+              x={shouldMirror ? 188 : 72}
               y="214"
               textAnchor="middle"
               fontSize="9.5"
@@ -193,7 +194,7 @@ export function PalmLinesDiagram({ hand, compact = false }: PalmLinesDiagramProp
               Trí đạo
             </text>
             <text
-              x={isRightHand ? 84 : 176}
+              x={shouldMirror ? 84 : 176}
               y="246"
               textAnchor="middle"
               fontSize="9.5"
@@ -204,7 +205,7 @@ export function PalmLinesDiagram({ hand, compact = false }: PalmLinesDiagramProp
               Sinh đạo
             </text>
             <text
-              x={isRightHand ? 142 : 118}
+              x={shouldMirror ? 142 : 118}
               y="286"
               textAnchor="middle"
               fontSize="9.5"
@@ -269,14 +270,14 @@ interface PalmPhotoOverlayProps {
  * the uploaded palm photo so users can trace Sinh đạo, Trí đạo, Tâm đạo, Định mệnh directly.
  */
 export function PalmPhotoOverlay({ hand }: PalmPhotoOverlayProps) {
-  const isRightHand = hand === 'Tay Phải';
+  const shouldMirror = hand === 'Tay Trái';
   return (
     <svg
       viewBox="0 0 300 225"
       className="pointer-events-none absolute inset-0 w-full h-full"
       aria-hidden="true"
     >
-      <g transform={isRightHand ? 'translate(300, 0) scale(-1, 1)' : undefined} opacity="0.88">
+      <g transform={shouldMirror ? 'translate(300, 0) scale(-1, 1)' : undefined} opacity="0.88">
         {/* Tâm đạo */}
         <path
           d="M 102 92 C 132 92, 160 86, 184 74"
