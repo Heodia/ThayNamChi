@@ -1,0 +1,21 @@
+node_modules/
+dist/
+release/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.aistudio/
+
+# Android signing / local files
+*.jks
+*.keystore
+android/keystore.properties
+android/local.properties
+android/release-key.jks
+
+# Electron build resources are generated, but keep the app icons in Git.
+build/*
+!build/icon.png
+!build/icon.ico

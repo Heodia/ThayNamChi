@@ -1,0 +1,6 @@
+{
+  "name": "Thầy Năm Chỉ",
+  "description": "Xem chỉ tay, tướng mặt, bói theo yêu cầu, Tiểu Lục Nhâm và xem ngày tốt. Mỗi người tự nhập Gemini API key.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

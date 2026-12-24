@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Thầy Năm Chỉ</string>
+    <string name="title_activity_main">Thầy Năm Chỉ</string>
+    <string name="package_name">vn.heodia.thaynamchi</string>
+    <string name="custom_url_scheme">vn.heodia.thaynamchi</string>
+</resources>

@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #F3ECE0;
+    background-color: #0E0C0A;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: 0.015em;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Engraved antique-gold mystical display typography (bold ceremonial headings) */
+.mystic-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  background: linear-gradient(180deg, #FDF4DC 0%, #E5BC68 52%, #BD8B36 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.025em;
+  filter: drop-shadow(0 2px 14px rgba(212, 164, 76, 0.25));
+}
+
+.mystic-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #EFE2C6;
+  text-shadow: 0 1px 12px rgba(212, 164, 76, 0.16);
+}
+
+.mystic-ambient {
+  background-color: #0E0C0A;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 75% 0%, rgba(212, 164, 76, 0.08), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 15% 100%, rgba(138, 92, 34, 0.07), transparent 70%);
+}
+
+/* Compositor-only incense smoke animations */
+@keyframes mysticSmokeRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.35);
+  }
+  20% {
+    opacity: 0.85;
+    transform: translate3d(calc(var(--drift-x, 12px) * 0.25), -14px, 0) scale(calc(var(--smoke-scale, 1) * 0.85));
+  }
+  65% {
+    opacity: 0.45;
+    transform: translate3d(calc(var(--drift-x, 12px) * 0.85), -44px, 0) scale(calc(var(--smoke-scale, 1) * 1.45));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 12px), -74px, 0) scale(calc(var(--smoke-scale, 1) * 1.9));
+  }
+}
+
+@keyframes mysticSmokeSecondary {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.3);
+  }
+  25% {
+    opacity: 0.65;
+    transform: translate3d(calc(var(--drift-x, -10px) * 0.35), -18px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, -10px), -64px, 0) scale(1.75);
+  }
+}
+
+@keyframes mysticEmberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate3d(calc(var(--drift-x, 8px) * 0.3), -16px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 8px), -58px, 0) scale(0.2);
+  }
+}
+
+.mystic-smoke-puff {
+  animation: mysticSmokeRise 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.mystic-smoke-puff-secondary {
+  animation: mysticSmokeSecondary 1.12s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+  will-change: transform, opacity;
+}
+
+.mystic-ember {
+  animation: mysticEmberRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

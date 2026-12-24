@@ -1,0 +1,120 @@
+{
+  "name": "thay-nam-chi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Thầy Năm Chỉ — xem chỉ tay, tướng mặt, bói theo yêu cầu, Tiểu Lục Nhâm và xem ngày tốt. Mỗi người tự nhập Gemini API key.",
+  "author": "Heodia",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:web": "vite build",
+    "build:pages": "vite build --base=/ThayNamChi/",
+    "build:android-web": "vite build --base=./",
+    "build:electron-web": "vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "tsc --noEmit",
+    "clean": "node -e \"for (const p of ['dist','release']) require('node:fs').rmSync(p,{recursive:true,force:true})\"",
+    "generate-icon": "node scripts/generate-icon.mjs",
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "cap:sync": "npm run build:android-web && npx cap sync android",
+    "cap:open:android": "npx cap open android",
+    "electron:dev": "npm run build:electron-web && electron .",
+    "dist:win": "npm run generate-icon && npm run build:electron-web && electron-builder --win --x64 --publish never",
+    "dist:linux-dir": "npm run generate-icon && npm run build:electron-web && electron-builder --linux dir --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.14.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.4.21",
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "sharp": "^0.34.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  },
+  "build": {
+    "appId": "vn.heodia.thaynamchi",
+    "productName": "Thầy Năm Chỉ",
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "assets/icon.png",
+      "dist/**/*",
+      "package.json"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "Heodia",
+      "repo": "ThayNamChi",
+      "releaseType": "release"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ThayNamChi-Windows-x64-${version}-Setup.exe"
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "perMachine": false,
+      "artifactName": "ThayNamChi-Windows-x64-${version}-Setup.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "msi": {
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": false,
+      "artifactName": "ThayNamChi-Windows-x64-${version}.msi"
+    },
+    "portable": {
+      "artifactName": "ThayNamChi-Windows-x64-${version}-Portable.exe"
+    }
+  }
+}
