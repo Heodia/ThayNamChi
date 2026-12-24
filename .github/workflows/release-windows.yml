@@ -1,0 +1,86 @@
+name: Build and Release Windows App
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-windows-main
+  cancel-in-progress: false
+
+jobs:
+  release-windows:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Determine next version
+        id: version
+        shell: pwsh
+        run: |
+          $packageVersion = node -p "require('./package.json').version"
+          $tags = git tag --list 'v[0-9]*.[0-9]*.[0-9]*' |
+            ForEach-Object { $_.TrimStart('v') } |
+            Where-Object { $_ -match '^\d+\.\d+\.\d+$' } |
+            Sort-Object { [version]$_ }
+
+          if ($tags) {
+            $latest = [version]($tags | Select-Object -Last 1)
+            $nextVersion = "$($latest.Major).$($latest.Minor).$($latest.Build + 1)"
+          } else {
+            $nextVersion = $packageVersion
+          }
+
+          if (git tag --list "v$nextVersion") {
+            throw "Tag v$nextVersion already exists"
+          }
+
+          npm version $nextVersion --no-git-tag-version --allow-same-version
+          "version=$nextVersion" >> $env:GITHUB_OUTPUT
+          Write-Host "Releasing Thầy Năm Chỉ v$nextVersion"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run lint
+
+      - name: Build icon and frontend
+        run: |
+          npm run generate-icon
+          npm run build:electron-web
+
+      - name: Build and publish Windows installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win --x64 --publish always
+
+      - name: Upload installers as workflow artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThayNamChi-Windows-${{ steps.version.outputs.version }}
+          path: |
+            release/*.exe
+            release/*.msi
+            release/latest.yml
+          if-no-files-found: ignore
